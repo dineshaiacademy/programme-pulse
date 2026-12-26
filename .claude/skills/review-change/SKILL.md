@@ -3,6 +3,7 @@ name: review-change
 description: Independent review of a branch before a person decides
 argument-hint: "[branch] [ticket]"
 disable-model-invocation: true
+allowed-tools: Bash(git diff:*), Bash(git log:*)
 context: fork
 agent: code-reviewer
 ---

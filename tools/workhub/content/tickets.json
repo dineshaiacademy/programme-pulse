@@ -5,7 +5,7 @@
     "reporter": "Meera (Program Manager)", "labels": ["release-health"],
     "description": "As a program manager, I want to see when a release is at risk because another team is late, so that I can step in before the release date slips.\n\nToday I open every release and compare dates by hand. Last quarter we missed two dates that way.\n\nWhat I need:\n- A red, amber or green status on every release.\n- The reason, with enough detail about the late work that I can act on it without asking around.\n- Show it to everyone who uses Programme Pulse, so we all work from the same picture.\n\nNeeded before the January steering meeting.",
     "comments": [
-      {"author": "Arun (Engineer)", "body": "Should be small. The release list already has the dependency dates."},
+      {"author": "Arun (Engineer)", "body": "Should be small. The release list already has the dependency dates. I will treat fewer than 5 days left as at risk."},
       {"author": "Meera (Program Manager)", "body": "Yes please. If something is late I want to know why, not just a colour."}
     ]
   },
