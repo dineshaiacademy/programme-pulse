@@ -31,10 +31,14 @@ function dependencyTable(dependencies) {
 function releaseCard(release) {
   const card = el("section", undefined, "release");
   const head = el("div", undefined, "release-head");
-  head.append(el("h2", release.name));
+  head.append(el("span", release.risk.level, `badge ${release.risk.level}`), el("h2", release.name));
   const budget = "budget_inr" in release ? ` · Budget ${rupees(release.budget_inr)}` : "";
   head.append(el("span", `${release.owner} · Target ${day(release.target_date)}${budget}`, "meta"));
-  card.append(head, dependencyTable(release.dependencies));
+  card.append(head);
+  for (const reason of release.risk.reasons) {
+    card.append(el("p", `${reason.title}: ${reason.message}`, "reason"));
+  }
+  card.append(dependencyTable(release.dependencies));
   return card;
 }
 
