@@ -1,0 +1,33 @@
+[
+  {
+    "id": "REL-1", "name": "Customer Portal 3.0", "owner": "Digital Channels",
+    "target_date": "2027-01-29", "budget_inr": 4200000,
+    "dependencies": [
+      {"id": "DEP-11", "team": "Payments", "title": "Refund API", "due_date": "2027-01-08", "status": "in_progress", "blocking": true, "cost_inr": 650000},
+      {"id": "DEP-12", "team": "Design", "title": "New icon set", "due_date": "2027-01-20", "status": "in_progress", "blocking": false, "cost_inr": 90000}
+    ]
+  },
+  {
+    "id": "REL-2", "name": "Mobile App 5.2", "owner": "Mobile",
+    "target_date": "2027-01-25", "budget_inr": 3100000,
+    "dependencies": [
+      {"id": "DEP-21", "team": "Identity", "title": "Single sign-on upgrade", "due_date": "2027-01-19", "status": "in_progress", "blocking": true, "cost_inr": 480000}
+    ]
+  },
+  {
+    "id": "REL-3", "name": "Partner Onboarding", "owner": "Partnerships",
+    "target_date": "2027-01-22", "budget_inr": 1800000,
+    "dependencies": [
+      {"id": "DEP-31", "team": "Legal", "title": "Contract templates", "due_date": "2027-01-15", "status": "in_progress", "blocking": true, "cost_inr": 120000},
+      {"id": "DEP-32", "team": "Northline", "title": "Address check service", "due_date": "2027-01-06", "status": "done", "blocking": true, "cost_inr": 540000}
+    ]
+  },
+  {
+    "id": "REL-4", "name": "Reporting Refresh", "owner": "Data Platform",
+    "target_date": "2027-02-12", "budget_inr": 2500000,
+    "dependencies": [
+      {"id": "DEP-41", "team": "Finance", "title": "Cost centre mapping", "due_date": "2027-01-22", "status": "not_started", "blocking": true, "cost_inr": 75000},
+      {"id": "DEP-42", "team": "Brand", "title": "Report colour theme", "due_date": "2027-01-07", "status": "in_progress", "blocking": false, "cost_inr": 40000}
+    ]
+  }
+]

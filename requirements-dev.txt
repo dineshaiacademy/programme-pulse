@@ -1,0 +1,6 @@
+uvicorn==0.58.0
+pytest==9.2.0
+httpx2==2.18.2
+ruff==0.17.8
+mcp==2.4.1
+tzdata==2026.6

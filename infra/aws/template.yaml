@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Programme Pulse staging. One Lambda function with a public link, sample data only.
+
+Parameters:
+  GitHubRepository:
+    Type: String
+    Default: dineshaiacademy/programme-pulse
+  GitHubOidcProviderArn:
+    Type: String
+    Description: The account's existing sign-in provider for GitHub Actions.
+
+Resources:
+  AppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  App:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: programme-pulse-staging
+      Runtime: python3.13
+      Architectures: [x86_64]
+      Handler: app.aws.handler
+      MemorySize: 512
+      Timeout: 15
+      Role: !GetAtt AppRole.Arn
+      Code:
+        ZipFile: "# Replaced by the first deployment from GitHub"
+
+  AppLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/programme-pulse-staging
+      RetentionInDays: 7
+
+  AppUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref App
+      AuthType: NONE
+
+  AllowPublicUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Principal: "*"
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: NONE
+
+  AllowPublicInvokeThroughUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Principal: "*"
+      Action: lambda:InvokeFunction
+      InvokedViaFunctionUrl: true
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lets the approved staging job in GitHub update this one function, nothing else.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: !Ref GitHubOidcProviderArn }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubRepository}:environment:staging"
+      Policies:
+        - PolicyName: update-programme-pulse
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [lambda:UpdateFunctionCode, lambda:GetFunction, lambda:GetFunctionConfiguration]
+                Resource: !GetAtt App.Arn
+
+Outputs:
+  Url: { Value: !GetAtt AppUrl.FunctionUrl }
+  DeployRoleArn: { Value: !GetAtt DeployRole.Arn }

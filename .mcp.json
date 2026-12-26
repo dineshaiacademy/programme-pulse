@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "jira-local": {
+      "command": "${PULSE_PYTHON:-.venv/Scripts/python.exe}",
+      "args": ["-m", "tools.workhub.server", "tickets"]
+    },
+    "confluence-local": {
+      "command": "${PULSE_PYTHON:-.venv/Scripts/python.exe}",
+      "args": ["-m", "tools.workhub.server", "documents"]
+    }
+  }
+}
