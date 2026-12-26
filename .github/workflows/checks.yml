@@ -27,7 +27,7 @@ jobs:
   deploy:
     name: Deploy to staging
     needs: test
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && vars.AWS_DEPLOY_ROLE != ''
     runs-on: ubuntu-latest
     environment:
       name: staging
