@@ -35,7 +35,9 @@ def reason_to_block(command: str, folder: str | None = None) -> str | None:
     for pattern, reason in RULES:
         if re.search(pattern, command):
             return reason
-    if re.search(r"\bgit\b[^|;&\n]*\bpush\b", command) and current_branch(folder) == "main":
+    push = re.search(r"\bgit\b[^|;&\n]*\bpush\b([^|;&\n]*)", command)
+    names_a_branch = push and len([w for w in push[1].split() if not w.startswith("-")]) > 1
+    if push and not names_a_branch and current_branch(folder) == "main":
         return "You are on main. Nobody pushes straight to main. Open a pull request."
     return None
 

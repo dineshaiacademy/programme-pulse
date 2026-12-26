@@ -48,3 +48,5 @@ def test_allows_normal_work(command):
 def test_blocks_a_bare_push_from_main(monkeypatch):
     monkeypatch.setattr(guard, "current_branch", lambda folder: "main")
     assert guard.reason_to_block("git push")
+    assert guard.reason_to_block("git push -u origin")
+    assert guard.reason_to_block("git push -u origin feature/PULSE-42-build") is None
